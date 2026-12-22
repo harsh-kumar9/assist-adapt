@@ -1,16 +1,13 @@
 # Storage note, 2026-12-22
 
-Disk audit of this project's run outputs on the lab server. **Nothing has been deleted.** This lists what could go,
+Disk audit of this project's run outputs on the lab server. This lists what could go,
 what it would cost, and what has to stay. Sizes are disk use on the audit date. Paths are relative to the project folder.
 
-## Can go
+## Hard-linked on 2026-12-22
 
-| What | Size | Cost |
-|---|---|---|
-| Exact copies: `adapter/` against the last `adapter_e*` or `adapter_p*`, and some repeated between runs | 54 GB | none if hard-linked |
-
-Compared by SHA-256 over the whole file. Replace the spare copy with a hard link, so both paths keep working.
-After that, never edit either file in place.
+Exact copies of weight files, 54 GB, now share one file on disk. Every path still works. **Do not overwrite these files
+in place:** a rerun that saves into the same folder would change the other path too. Write to a new folder, or delete
+the old file first.
 
 ## Decide first
 
